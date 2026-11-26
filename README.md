@@ -2,38 +2,60 @@
 
 🌐 **Live Demo:** [https://abdullah6093.github.io/Assignment-Deadline-Planner-/](https://abdullah6093.github.io/Assignment-Deadline-Planner-/)
 
-> **Topic #12 | Assignment 1 | Client-Side Web Application**  
-> Course: Web Development | Due: Friday 30 October 2026
+> **Topic #12 | Assignment 2 | PHP and Fetch Application**  
+> Course: Web Development | Due: Friday 27 November 2026 (30 Marks)
 
 ---
 
-## 📸 Screenshots
+## 🎯 Assignment 2 Overview & Implementation
 
-| Dashboard | Add Task Form | Calendar View |
-|-----------|--------------|---------------|
-| Responsive card grid with priority badges, progress bars, and countdown timers | Multi-field validated form with auto-status sync | Month calendar with task dots and day-detail panel |
+Assignment 2 extends DeadlineIQ with server-side persistence, a RESTful JSON endpoint, PDO SQLite database integration, CSRF session protection, and asynchronous UI updates using Fetch and async/await.
+
+### 🌟 Key Enhancements & Rubric Alignment:
+1. **End-to-End Workflow & Fetch UI (6 Marks):**
+   - The UI communicates with the backend via `fetch()` and `async/await`.
+   - Distinct visual states: **Loading spinner**, **Success toasts**, **Empty state**, and **Server error banners** without page reloads.
+2. **PHP JSON Endpoint & PDO CRUD (8 Marks):**
+   - Full RESTful endpoint (`api/tasks.php`) supporting `GET`, `POST`, `PUT`, `DELETE`.
+   - 100% prepared statements (`PDO::prepare`) for all database operations with parameters to eliminate SQL injection.
+3. **Server Validation, Output Encoding & Protections (8 Marks):**
+   - Server-side data validation (`validateTaskInput`) checking formats, types, and length constraints.
+   - Output encoding with `htmlspecialchars` (`ENT_QUOTES | ENT_SUBSTITUTE`, UTF-8).
+   - Session-backed CSRF protection (`api/config/security.php`) with header verification (`X-CSRF-Token`).
+   - Browser storage (`localStorage`) restricted strictly to non-sensitive preferences (theme, notification days).
+4. **Schema, Seed Script & Test Cases (4 Marks):**
+   - Clean SQL schema (`database/schema.sql`) and automated database seed script (`api/seed.php`) with 8 student records.
+   - Automated test suite (`tests/test_cases.php`) verifying all 4 required edge cases:
+     - Case 1: Rejection of missing/invalid required input (400)
+     - Case 2: Successful record update via prepared statement (200)
+     - Case 3: Rejection of forged/missing CSRF token (403)
+     - Case 4: Handling non-existent records (404)
+5. **Continuous Project Identity & Documentation (4 Marks):**
+   - Retains original visual identity, theme toggling, priority badges, and responsive design.
 
 ---
 
-## 🚀 Setup & Running
+## 🚀 Setup & Running (Local PHP Server)
 
 ### Prerequisites
-- Any modern browser (Chrome 90+, Firefox 88+, Edge 90+, Safari 14+)
-- No build tools, no npm, no server required
+- PHP 8.1+ / 8.5 with `pdo_sqlite` extension enabled (default in standard PHP installations, XAMPP, or Laragon).
+- Any modern web browser.
 
-### Run Locally
+### Start the Application
+Run PHP's built-in development server from the project root:
+
 ```bash
-# Option 1 – Just open the file
-Open index.html in your browser (double-click)
+# Navigate to project folder
+cd d:\project\webproject
 
-# Option 2 – VS Code Live Server (recommended)
-1. Install "Live Server" extension in VS Code
-2. Right-click index.html → "Open with Live Server"
-
-# Option 3 – Python simple server
-python -m http.server 8080
-# Then open http://localhost:8080
+# Start PHP built-in server
+php -S localhost:8000
 ```
+
+Then visit:
+- **Web Application:** `http://localhost:8000/index.html`
+- **Automated Test Suite:** `http://localhost:8000/tests/test_cases.php`
+- **Re-seed Database:** `http://localhost:8000/api/seed.php?force=1`
 
 ---
 
@@ -41,13 +63,27 @@ python -m http.server 8080
 
 ```
 webproject/
-├── index.html          # Main HTML – all views/sections
+├── index.html                  # Main responsive single-page application
 ├── css/
-│   └── style.css       # Complete stylesheet (design tokens, layout, responsive)
+│   └── style.css               # Design tokens, responsive grid, loading/error UI states
 ├── js/
-│   ├── data.js         # Data layer: localStorage, CRUD, conflict detection, utilities
-│   └── app.js          # App logic: DOM events, rendering, validation, interactions
-├── wireframe.jpg       # Hand-drawn wireframe (see below)
+│   ├── api.js                  # Async Fetch service layer with CSRF token management
+│   ├── data.js                 # Settings & preference storage, conflict detection
+│   └── app.js                  # UI controllers, async event handlers, DOM bindings
+├── api/
+│   ├── config/
+│   │   ├── database.php        # PDO SQLite connection with auto-init
+│   │   └── security.php        # Session security, CSRF validation, output encoding
+│   ├── tasks.php               # RESTful JSON endpoint (GET, POST, PUT, DELETE)
+│   ├── csrf.php                # CSRF token issuance endpoint
+│   └── seed.php                # Database seed script for 8 student records
+├── database/
+│   ├── schema.sql              # Database table definitions & indices
+│   └── deadlineiq.sqlite       # SQLite database file (created automatically)
+├── tests/
+│   └── test_cases.php          # 4+ automated test cases for rubric verification
+└── README.md                   # Complete documentation, setup guide & rubric mapping
+```
 └── README.md           # This file
 ```
 
