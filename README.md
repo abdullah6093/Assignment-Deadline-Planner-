@@ -1,9 +1,49 @@
 # DeadlineIQ – Assignment Deadline Planner
 
-🌐 **Live Demo:** [https://abdullah6093.github.io/Assignment-Deadline-Planner-/](https://abdullah6093.github.io/Assignment-Deadline-Planner-/)
+🌐 **Live Demo (A1 Client):** [https://abdullah6093.github.io/Assignment-Deadline-Planner-/](https://abdullah6093.github.io/Assignment-Deadline-Planner-/)
 
-> **Topic #12 | Assignment 2 | PHP and Fetch Application**  
-> Course: Web Development | Due: Friday 27 November 2026 (30 Marks)
+> **Topic #12 | Full-Stack Evolution (Assignments 1, 2 & 3)**  
+> **Student:** Abdullah Ahmed (CMS ID: 503939, BESE 15 B)  
+> **Course:** Web Development | **Assignment 3 Due:** Friday 11 December 2026 (40 Marks)
+
+---
+
+## 🗂 Three Assignment Stages on GitHub
+
+| Stage | Stack | Location | Git Tag |
+|-------|-------|----------|---------|
+| **Assignment 1** | HTML5, CSS3, Vanilla JS (`localStorage`) | Root `index.html`, `css/`, `js/` | `assignment-1` |
+| **Assignment 2** | PHP 8.5 PDO, SQLite, Fetch, CSRF | Root `api/`, `database/`, `tests/` | `assignment-2` |
+| **Assignment 3** | **MongoDB, Express.js, React 18, Node.js** | [`mern/`](mern/README.md) (`mern/server/`, `mern/client/`) | `assignment-3` |
+
+---
+
+## 🚀 Assignment 3 – Full-Stack MERN Application (`mern/`)
+
+Extends DeadlineIQ with a **React 18 + Vite** responsive client, a documented **Express REST API**, and **MongoDB / Mongoose** persistence with JWT authentication, `bcryptjs` password hashing, ownership & role-based authorization (`student` and `admin`), **Study Milestones (Subtasks)**, and a server-aggregated **Workload & Study Hours Analytics** view.
+
+### PHP Data Model → MongoDB Collections Mapping
+- **SQLite `tasks` table** → **`users`** collection (`name`, `email`, `passwordHash`, `role`, `preferences`) + **`tasks`** collection (`owner` `ObjectId` ref `User`, `course`, `title`, `dueDate` as BSON `Date`, `priority`, `progress`, `status`, `recurring`, `estimatedHours`, embedded `subtasks: [{ title, completed }]`, `createdAt`, `updatedAt`).
+
+### Quick Start (MERN Local Demo)
+```bash
+# 1. Backend API
+cd mern/server
+copy .env.example .env      # Set JWT_SECRET & MONGODB_URI (or USE_MEMORY_DB=true)
+npm install
+npm start                   # Express API on http://localhost:5000
+
+# 2. Frontend React App (new terminal)
+cd mern/client
+npm install
+npm run dev                 # React UI on http://localhost:5173
+
+# 3. Run Automated API Tests (normal & unauthorized cases)
+cd mern/server
+npm test
+```
+
+See [mern/README.md](mern/README.md) for the complete REST API reference and seeded demo accounts.
 
 ---
 
@@ -82,9 +122,11 @@ webproject/
 │   └── deadlineiq.sqlite       # SQLite database file (created automatically)
 ├── tests/
 │   └── test_cases.php          # 4+ automated test cases for rubric verification
+├── mern/
+│   ├── server/                 # Express REST API, Mongoose models, auth & tests
+│   ├── client/                 # React 18 + Vite responsive frontend
+│   └── README.md               # MERN setup & API reference
 └── README.md                   # Complete documentation, setup guide & rubric mapping
-```
-└── README.md           # This file
 ```
 
 ---
